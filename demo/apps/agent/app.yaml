@@ -30,4 +30,4 @@ env:
 - name: APP_TELEMETRY_BROWSER_ORIGIN
   value: https://YOUR_APP.databricksapps.com
 - name: OBSERVABILITY_DASHBOARD_URL
-  value: 
+  value: ""
