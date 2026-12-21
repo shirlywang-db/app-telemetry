@@ -1,0 +1,16 @@
+command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--no-access-log"]
+env:
+  - name: APP_TELEMETRY_EXPORT_MODE
+    value: otlp
+  - name: APP_TELEMETRY_ENVIRONMENT
+    value: model
+  - name: APP_TELEMETRY_TRUST_PROXY_HEADERS
+    value: "true"
+  - name: APP_TELEMETRY_USER_HASH_KEY
+    valueFrom: telemetry-user-hash-key
+  - name: APP_TELEMETRY_BROWSER_ORIGINS
+    value: "https://REPLACE-WITH-YOUR-APP.databricksapps.com"
+  - name: OTEL_METRIC_EXPORT_INTERVAL
+    value: "30000"
+  - name: APP_TELEMETRY_SAMPLE_SECONDS
+    value: "5"

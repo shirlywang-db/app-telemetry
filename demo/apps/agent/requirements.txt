@@ -1,0 +1,8 @@
+./vendor/app_telemetry-0.3.0-py3-none-any.whl[litestar]
+litestar==2.25.0
+uvicorn==0.55.0
+httpx==0.29.0
+pydantic>=2.8,<3
+databricks-sdk==0.173.0
+claude-agent-sdk==0.2.189
+fastmcp==4.2.6

@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+node_modules/
+.env
+.env.*
+!.env.example
+.databricks/
+.research/
+build/
+*.tgz
+
+# Generated reference-app build and local deployment configuration
+demo/apps/agent/static/
+demo/apps/agent/vendor/
+demo/apps/ui/dist/
+*.local.yaml
+*.local.yml

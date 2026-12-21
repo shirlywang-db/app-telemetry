@@ -1,0 +1,39 @@
+version: 1
+telemetry:
+  identity:
+    mode: pseudonymous
+    hash_key_env: APP_TELEMETRY_USER_HASH_KEY
+  resources:
+    enabled: true
+    sample_seconds: 2
+  export:
+    interval_ms: 10000
+  requests:
+    exclude: [/health]
+  browser:
+    enabled: true
+    origin_env: APP_TELEMETRY_BROWSER_ORIGIN
+    pages: [home]
+    events: [page_view, tab_change, ask_question, ask_failed, sample_question, demo_cpu, demo_error]
+  # Explicit business event; HTTP status alone cannot tell PASS from FLAG.
+  features: [compliance_review]
+  events: [feature.completed]
+  metrics:
+    app.custom.treaty.questions:
+      kind: counter
+      dimensions:
+        outcome: [ok, error]
+  routes:
+    'GET /':
+      feature: requirements
+    'POST /api/ask':
+      feature: ask_treatybot
+      counter: app.custom.treaty.questions
+      event: feature.completed
+      outcome_from: http_status
+    'POST /api/demo/cpu-load':
+      feature: demo_cpu_load
+      event: demo.cpu.request_completed
+      outcome_from: http_status
+    'POST /api/demo/error':
+      feature: demo_error

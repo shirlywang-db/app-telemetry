@@ -1,0 +1,50 @@
+bundle:
+  name: app-treatybot-observability
+sync:
+  include:
+  - apps/agent/**
+  exclude:
+  - '**/node_modules/**'
+  - '**/__pycache__/**'
+  paths:
+  - .
+resources:
+  apps:
+    agent:
+      name: app-treatybot-agent
+      description: "Application observability demo \u2014 React + Litestar + Claude Agent\
+        \ SDK"
+      source_code_path: ./apps/agent
+      compute_size: MEDIUM
+      resources:
+      - name: telemetry-user-hash-key
+        secret:
+          scope: YOUR_SECRET_SCOPE
+          key: user-hash-key
+          permission: READ
+      - name: agent-model
+        serving_endpoint:
+          name: databricks-claude-sonnet-5-5
+          permission: CAN_QUERY
+      - name: sql-warehouse
+        sql_warehouse:
+          id: YOUR_WAREHOUSE_ID
+          permission: CAN_USE
+      - name: reviewer-model
+        serving_endpoint:
+          name: databricks-claude-haiku-5-5
+          permission: CAN_QUERY
+      telemetry_export_destinations:
+      - unity_catalog:
+          logs_table: YOUR_CATALOG.observability.otel_logs
+          metrics_table: YOUR_CATALOG.observability.otel_metrics
+          traces_table: YOUR_CATALOG.observability.otel_spans
+      user_api_scopes:
+      - sql
+      compute_min_instances: 1
+      compute_max_instances: 1
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://YOUR_WORKSPACE.cloud.databricks.com

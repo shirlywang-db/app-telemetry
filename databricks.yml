@@ -1,0 +1,42 @@
+bundle:
+  name: app-observability
+
+sync:
+  paths:
+    - ./build/app
+  include:
+    - build/app/**
+
+variables:
+  app_name:
+    description: Existing or new app name for the pilot
+  telemetry_catalog:
+    description: Existing Model Space catalog
+  telemetry_schema:
+    description: Existing dedicated observability schema
+  secret_scope:
+    description: Existing secret scope containing an approved pseudonymization key
+  secret_key:
+    description: Existing secret key name; do not put its value in this file
+
+resources:
+  apps:
+    monitored_app:
+      name: ${var.app_name}
+      source_code_path: ./build/app
+      telemetry_export_destinations:
+        - unity_catalog:
+            logs_table: ${var.telemetry_catalog}.${var.telemetry_schema}.otel_logs
+            metrics_table: ${var.telemetry_catalog}.${var.telemetry_schema}.otel_metrics
+            traces_table: ${var.telemetry_catalog}.${var.telemetry_schema}.otel_spans
+      resources:
+        - name: telemetry-user-hash-key
+          secret:
+            scope: ${var.secret_scope}
+            key: ${var.secret_key}
+            permission: READ
+
+targets:
+  dev:
+    default: true
+    mode: development

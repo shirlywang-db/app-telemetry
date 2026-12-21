@@ -1,0 +1,33 @@
+command:
+- uvicorn
+- main:app
+- --host
+- 0.0.0.0
+- --no-access-log
+env:
+- name: APP_TELEMETRY_ENVIRONMENT
+  value: model
+- name: APP_TELEMETRY_TRUST_PROXY_HEADERS
+  value: 'true'
+- name: OTEL_METRIC_EXPORT_INTERVAL
+  value: '10000'
+- name: APP_TELEMETRY_SAMPLE_SECONDS
+  value: '2'
+- name: TREATYBOT_DEMO_ENDPOINTS
+  value: '1'
+- name: APP_TELEMETRY_EXPORT_MODE
+  value: otlp
+- name: APP_TELEMETRY_USER_HASH_KEY
+  valueFrom: telemetry-user-hash-key
+- name: AGENT_MODEL
+  valueFrom: agent-model
+- name: DATABRICKS_WAREHOUSE_ID
+  valueFrom: sql-warehouse
+- name: TREATY_TABLE
+  value: YOUR_CATALOG.observability.treatybot_treaties
+- name: REVIEWER_MODEL
+  valueFrom: reviewer-model
+- name: APP_TELEMETRY_BROWSER_ORIGIN
+  value: https://YOUR_APP.databricksapps.com
+- name: OBSERVABILITY_DASHBOARD_URL
+  value: 

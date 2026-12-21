@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "app-telemetry"
+version = "0.3.0"
+description = "Privacy-conscious OpenTelemetry for React and Litestar Databricks Apps"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "opentelemetry-api>=1.46,<2",
+  "opentelemetry-sdk>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+  "psutil>=6,<8",
+  "PyYAML>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+litestar = ["litestar>=2.10,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "httpx>=0.28,<1", "litestar>=2.10,<3", "ruff>=0.9,<1", "build>=1.2,<2", "uvicorn>=0.34,<1"]
+
+[project.entry-points.opentelemetry_resource_detector]
+app = "app_telemetry.resource:AppResourceDetector"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app_telemetry"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/", "tests/", "docs/", "sql/", "scripts/", "examples/",
+  "packages/react/src/", "packages/react/tests/", "packages/react/package.json",
+  "packages/react/package-lock.json", "packages/react/tsconfig.json", "packages/react/README.md",
+  "README.md", "NOTICE.md", "pyproject.toml", "uv.lock", "databricks.yml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

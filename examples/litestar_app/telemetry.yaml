@@ -1,0 +1,20 @@
+version: 1
+telemetry:
+  identity:
+    mode: pseudonymous
+    hash_key_env: APP_TELEMETRY_USER_HASH_KEY
+  browser:
+    pages: [home, review]
+  metrics:
+    app.custom.review.requests:
+      kind: counter
+      dimensions:
+        outcome: [ok, error]
+  routes:
+    'GET /api/example':
+      feature: review
+      event: feature.completed
+    'POST /api/review':
+      feature: review
+      counter: app.custom.review.requests
+      event: feature.completed

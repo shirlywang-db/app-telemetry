@@ -1,0 +1,3 @@
+./dist/app_telemetry-0.3.0-py3-none-any.whl
+litestar>=2.10,<3
+uvicorn>=0.34,<1
