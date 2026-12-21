@@ -18,7 +18,7 @@ npm pack
 ```
 
 Python wheel: `dist/app_telemetry-0.3.0-py3-none-any.whl`.
-React tarball: `packages/react/app-telemetry-react-0.2.0.tgz`.
+React tarball: `packages/react/app-telemetry-app-telemetry-react-0.2.0.tgz`.
 Install the wheel with the `litestar` extra in an existing backend, and install the tarball or
 publish to an **approved internal registry**. Registry publication is not configured or performed.
 
@@ -143,9 +143,8 @@ analytics consumers; keep raw tables and interaction/log details with owners/sup
 necessary `EXECUTE` on the masking function according to the platform's reviewed grant model.
 Do not give schema-wide inherited SELECT to the analytics group.
 
-Create AI/BI pages for Usage, Performance, Compute, Dependencies, Logs, Availability and Coverage,
-following Yash's dashboard pattern. His original dashboard's scope filters and hard-coded schema
-do not match this derivative unchanged. Use query filters for keyword log search; the optional
+Create AI/BI pages for Usage, Performance, Compute, Dependencies, Logs, Availability and Coverage.
+Point dashboard queries at your configured schema and app instrumentation scope. Use query filters for keyword log search; the optional
 demo full-text index is not a prerequisite or provisioned by this package.
 
 ## 6. Dependencies and triggered jobs
